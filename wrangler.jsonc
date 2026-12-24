@@ -1,0 +1,16 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "reloop-inbound",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-01",
+	// Nobody needs to reach it over HTTP: only Email Routing calls it.
+	"workers_dev": false,
+	"preview_urls": false,
+	// Keeps the values set in the dashboard on later deploys.
+	"keep_vars": true,
+	"vars": {
+		// Address of your Reloop, without a trailing slash.
+		"RELOOP_URL": "https://mail.example.com"
+	},
+	"observability": { "enabled": true }
+}
